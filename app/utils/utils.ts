@@ -1,0 +1,90 @@
+import { OpenWeatherResponse } from "@/app/types/weather";
+
+const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
+const GEOCODING_BASE_URL = "http://api.openweathermap.org/geo/1.0/direct";
+const ONE_CALL_BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+
+function buildUrl(baseUrl: string, params: Record<string, string | number>) {
+  const searchParams = new URLSearchParams(params as Record<string, string>);
+  searchParams.append("appid", API_KEY as string);
+  return `${baseUrl}?${searchParams.toString()}`;
+}
+
+async function getCoordinates(
+  cityName: string,
+): Promise<{ lat: number; lon: number } | null> {
+  if (!API_KEY) {
+    console.error("API key is missing! Check your .env.local file.");
+    return null;
+  }
+
+  try {
+    const url = buildUrl(GEOCODING_BASE_URL, {
+      q: cityName,
+      limit: 1,
+    });
+
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`Geocoding HTTP error! Status: ${res.status}`);
+    }
+    const data = await res.json();
+
+    const location = data[0];
+
+    if (location) {
+      console.log(`Geocoding successful for ${cityName}:`, {
+        lat: location.lat,
+        lon: location.lon,
+      });
+      return { lat: location.lat, lon: location.lon };
+    }
+
+    return null;
+  } catch (error) {
+    console.error(`Error fetching coordinates for ${cityName}:`, error);
+    return null;
+  }
+}
+
+export async function fetchWeatherByCoordinates(
+  lat: number,
+  lon: number,
+): Promise<OpenWeatherResponse | null> {
+  if (!API_KEY) {
+    console.error("API key is missing! Check your .env.local file.");
+    return null;
+  }
+
+  try {
+    const url = buildUrl(ONE_CALL_BASE_URL, {
+      lat: lat,
+      lon: lon,
+      exclude: "minutely,alerts",
+      units: "metric",
+    });
+
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`Weather data HTTP error! Status: ${res.status}`);
+    }
+    const data: OpenWeatherResponse = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching weather data:", error);
+    return null;
+  }
+}
+
+export async function fetchWeatherByCityName(
+  cityName: string,
+): Promise<OpenWeatherResponse | null> {
+  const coords = await getCoordinates(cityName);
+
+  if (!coords) {
+    return null;
+  }
+
+  const weatherData = await fetchWeatherByCoordinates(coords.lat, coords.lon);
+  return weatherData;
+}

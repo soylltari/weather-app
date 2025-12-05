@@ -31,3 +31,12 @@ export interface DailyForecast {
   temp: DailyTemperature;
   weather: Weather[];
 }
+
+export interface OpenWeatherResponse {
+  lat: number;
+  lon: number;
+  timezone: string;
+  current: CurrentWeather;
+  hourly: HourlyForecast[];
+  daily: DailyForecast[];
+}
