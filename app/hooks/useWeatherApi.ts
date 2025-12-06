@@ -15,6 +15,8 @@ export const useWeather = (lat: number, lon: number) => {
         return data;
       });
     },
+    retry: 3,
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
     enabled: !!lat && !!lon,
   });
 };
