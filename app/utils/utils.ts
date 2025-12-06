@@ -94,3 +94,18 @@ export function capitalize<T extends string>(s: T) {
     typeof s
   >;
 }
+
+export const getFormattedDate = (): string => {
+  const date = new Date();
+
+  const dayMonth = date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+  });
+
+  const dayName = date.toLocaleDateString("en-GB", {
+    weekday: "long",
+  });
+
+  return `${dayMonth}, ${dayName}`;
+};

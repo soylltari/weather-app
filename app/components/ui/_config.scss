@@ -1,0 +1,35 @@
+// Fonts
+$primary-font: "Inter", sans-serif;
+
+// Colors
+$text-clr: #e0e2eb;
+$text-muted: #9ca3af;
+$background: #1b1c22;
+$card-bg: #23242b;
+$primary: #97a2d8;
+$secondary: #232e61;
+$accent: #24378f;
+$border-clr: #4b5563;
+
+// Spacing
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+$space-2xl: 48px;
+
+// Border Radius
+$radius-pill: 9999px;
+
+// Mixins
+@mixin flex($direction: row, $justify: null, $align: null) {
+  display: flex;
+  flex-direction: $direction;
+  @if $justify != null {
+    justify-content: $justify;
+  }
+  @if $align != null {
+    align-items: $align;
+  }
+}

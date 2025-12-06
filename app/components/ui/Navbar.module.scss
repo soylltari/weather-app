@@ -1,0 +1,72 @@
+@use "./config" as *;
+
+.navbar {
+  @include flex(row, space-between, center);
+  padding: $space-lg $space-2xl;
+  background-color: $background;
+  width: 100%;
+  border-bottom: 1px solid $text-muted;
+}
+
+.logoLink {
+  @include flex($align: center);
+  gap: $space-md;
+  text-decoration: none;
+  color: $text-clr;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.logoText {
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.dateDisplay {
+  color: $text-clr;
+  font-family: $primary-font;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.inputWrapper {
+  position: relative;
+  @include flex($align: center);
+  width: 300px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: $space-md;
+  z-index: 1;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: $space-sm $space-md;
+  padding-left: $space-2xl;
+
+  background-color: transparent;
+  border: 1px solid $border-clr;
+  border-radius: $radius-pill;
+
+  color: $text-clr;
+  font-family: $primary-font;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    border-color: $primary;
+  }
+}

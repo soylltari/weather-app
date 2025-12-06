@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import "@/app/components/ui/global.scss";
 import { QueryProvider } from "@/app/providers/QueryProvider";
 import StoreInitializer from "./store/StoreInitializer";
-import "./global.scss";
+import { Navbar } from "@/app/components/layout/Navbar";
 
 export const metadata: Metadata = {
   title: "Weather App",
@@ -18,7 +19,8 @@ export default function RootLayout({
       <body>
         <QueryProvider>
           <StoreInitializer />
-          {children}
+          <Navbar />
+          <main>{children}</main>
         </QueryProvider>
       </body>
     </html>
