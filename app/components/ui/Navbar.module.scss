@@ -2,7 +2,10 @@
 
 .navbar {
   @include flex(row, space-between, center);
-  padding: $space-lg $space-2xl;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: $space-md $space-2xl;
   background-color: $background;
   width: 100%;
   border-bottom: 1px solid $text-muted;
@@ -11,7 +14,6 @@
 .logoLink {
   @include flex($align: center);
   gap: $space-md;
-  text-decoration: none;
   color: $text-clr;
   transition: opacity 0.2s ease;
 

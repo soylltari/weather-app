@@ -3,6 +3,7 @@ import { OpenWeatherResponse } from "@/app/types/weather";
 const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
 const GEOCODING_BASE_URL = "http://api.openweathermap.org/geo/1.0/direct";
 const ONE_CALL_BASE_URL = "https://api.openweathermap.org/data/3.0/onecall";
+const ICON_BASE_URL = "https://openweathermap.org/img/wn/";
 
 function buildUrl(baseUrl: string, params: Record<string, string | number>) {
   const searchParams = new URLSearchParams(params as Record<string, string>);
@@ -109,3 +110,27 @@ export const getFormattedDate = (): string => {
 
   return `${dayMonth}, ${dayName}`;
 };
+
+export const getCityTime = (
+  timezone: string,
+): { dayName: string; timeString: string } => {
+  const now = new Date();
+
+  const dayName = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    timeZone: timezone,
+  }).format(now);
+
+  const timeString = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: timezone,
+    hour12: false,
+  }).format(now);
+
+  return { dayName, timeString };
+};
+
+export function getIconUrl(iconCode: string): string {
+  return `${ICON_BASE_URL}${iconCode}@2x.png`;
+}

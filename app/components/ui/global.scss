@@ -6,3 +6,11 @@ body {
   color: $text-clr;
   font-family: $primary-font;
 }
+
+main {
+  padding: $space-lg $space-2xl;
+}
+
+a {
+  text-decoration: none;
+}
