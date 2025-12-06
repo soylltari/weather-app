@@ -2,7 +2,7 @@ import { OpenWeatherResponse } from "@/app/types/weather";
 
 const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
 const GEOCODING_BASE_URL = "http://api.openweathermap.org/geo/1.0/direct";
-const ONE_CALL_BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+const ONE_CALL_BASE_URL = "https://api.openweathermap.org/data/3.0/onecall";
 
 function buildUrl(baseUrl: string, params: Record<string, string | number>) {
   const searchParams = new URLSearchParams(params as Record<string, string>);
