@@ -40,3 +40,12 @@ export interface OpenWeatherResponse {
   hourly: HourlyForecast[];
   daily: DailyForecast[];
 }
+
+export interface CityWeatherStore {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  data: OpenWeatherResponse;
+  lastUpdated: number;
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { QueryProvider } from "@/app/providers/QueryProvider";
+import StoreInitializer from "./store/StoreInitializer";
 import "./global.scss";
 
 export const metadata: Metadata = {
@@ -15,7 +16,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <StoreInitializer />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );
