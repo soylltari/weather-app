@@ -88,3 +88,9 @@ export async function fetchWeatherByCityName(
   const weatherData = await fetchWeatherByCoordinates(coords.lat, coords.lon);
   return weatherData;
 }
+
+export function capitalize<T extends string>(s: T) {
+  return (s[0].toUpperCase() + s.slice(1).toLowerCase()) as Capitalize<
+    typeof s
+  >;
+}
