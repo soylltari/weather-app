@@ -5,6 +5,7 @@ import {
   fetchWeatherByCoordinates,
   fetchWeatherByCityName,
 } from "@/app/utils/utils";
+import { createSelectors } from "./createSelectors";
 
 interface WeatherState {
   cities: CityWeatherStore[];
@@ -16,7 +17,7 @@ interface WeatherState {
   refreshAllCities: () => Promise<void>;
 }
 
-export const useWeatherStore = create<WeatherState>()(
+const useWeatherStoreBase = create<WeatherState>()(
   persist(
     (set, get) => ({
       cities: [],
@@ -114,3 +115,5 @@ export const useWeatherStore = create<WeatherState>()(
     },
   ),
 );
+
+export const useWeatherStore = createSelectors(useWeatherStoreBase);

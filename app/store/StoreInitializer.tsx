@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { useWeatherStore } from "./weatherStore";
 
 export default function StoreInitializer() {
-  const refreshAllCities = useWeatherStore((state) => state.refreshAllCities);
+  const refreshAllCities = useWeatherStore.use.refreshAllCities();
   const initialized = useRef(false);
 
   useEffect(() => {
