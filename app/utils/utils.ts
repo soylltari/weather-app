@@ -1,7 +1,7 @@
 import { OpenWeatherResponse } from "@/app/types/weather";
 
 const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
-const GEOCODING_BASE_URL = "http://api.openweathermap.org/geo/1.0/direct";
+const GEOCODING_BASE_URL = "https://api.openweathermap.org/geo/1.0/direct";
 const ONE_CALL_BASE_URL = "https://api.openweathermap.org/data/3.0/onecall";
 const ICON_BASE_URL = "https://openweathermap.org/img/wn/";
 
