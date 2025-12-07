@@ -1,0 +1,33 @@
+@use "@/app/components/ui/config" as *;
+
+.item {
+  @include flex($align: center);
+  background-color: $secondary;
+  padding: $space-lg;
+  border-radius: $card-radius;
+  gap: $space-lg;
+  transition: transform 0.2s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.info {
+  @include flex(column);
+  gap: 4px;
+}
+
+.label {
+  font-size: 0.9rem;
+  color: $text-muted;
+  margin: 0;
+}
+
+.value {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: $text-clr;
+  margin: 0;
+}
