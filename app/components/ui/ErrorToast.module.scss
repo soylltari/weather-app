@@ -45,12 +45,13 @@
 }
 
 .closeButton {
-  background: transparent;
+  position: absolute;
+  right: $space-sm;
+  background: none;
   border: none;
   color: $text-muted;
   cursor: pointer;
-  padding: $space-xs;
-  transition: color 0.2s;
+  padding: 0 8px;
 
   &:hover {
     color: $text-clr;

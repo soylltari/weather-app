@@ -63,23 +63,19 @@
   background: none;
   border: none;
   cursor: pointer;
-  display: none; // Hidden on desktop
+  display: none;
   padding: 8px;
 
   @media (max-width: $tablet) {
-    display: block; // Visible on mobile
+    display: block;
   }
 }
 
-// --- Search Input Area ---
 .searchContainer {
-  // Desktop: Normal block
   @media (max-width: $tablet) {
-    // Mobile Default: Hidden
     display: none;
     width: 100%;
 
-    // Mobile Active: Flex
     &.active {
       display: block;
       animation: fadeIn 0.2s ease;
@@ -92,7 +88,7 @@
   @include flex($align: center);
   width: 300px;
   @media (max-width: $tablet) {
-    width: 100%; // Full width on mobile when active
+    width: 100%;
   }
 }
 
