@@ -6,10 +6,12 @@ $text-clr: #e0e2eb;
 $text-muted: #9ca3af;
 $background: #1b1c22;
 $card-bg: #23242b;
+$input-bg: #18181d;
 $primary: #97a2d8;
 $secondary: #232e61;
 $accent: #24378f;
 $border-clr: #4b5563;
+$danger: #e05454;
 
 // Spacing
 $space-xs: 4px;
@@ -22,6 +24,10 @@ $space-2xl: 48px;
 // Border Radius
 $radius-pill: 9999px;
 $card-radius: 20px;
+
+// Other
+$shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+$shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.25);
 
 // Mixins
 @mixin flex($direction: row, $justify: null, $align: null) {

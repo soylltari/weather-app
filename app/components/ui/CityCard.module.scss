@@ -9,7 +9,6 @@
 
 .card {
   @include flex(column, space-between);
-  position: relative;
   height: 240px;
   padding: $space-lg;
   border-radius: $card-radius;
@@ -18,12 +17,12 @@
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: $shadow;
   cursor: pointer;
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: $shadow-hover;
   }
 }
 

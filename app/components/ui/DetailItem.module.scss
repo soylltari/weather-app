@@ -7,7 +7,7 @@
   border-radius: $card-radius;
   gap: $space-lg;
   transition: transform 0.2s ease;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: $shadow;
 
   &:hover {
     transform: translateY(-2px);

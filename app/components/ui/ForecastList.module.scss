@@ -33,7 +33,7 @@
 
 .tempRow {
   @include flex(row, space-between, center);
-  margin-top: auto;
+  margin-bottom: -1rem;
 }
 
 .temp {
@@ -44,4 +44,5 @@
 
 .icon {
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+  margin-right: -0.725rem;
 }

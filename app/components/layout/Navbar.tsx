@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useWeatherStore } from "@/app/store/weatherStore";
 
 export default function Navbar() {
-  // 1. Get the action and the current query value
   const setSearchQuery = useWeatherStore.use.setSearchQuery();
   const searchQuery = useWeatherStore.use.searchQuery();
 
@@ -43,7 +42,6 @@ export default function Navbar() {
             type="text"
             placeholder="Search city..."
             className={styles.searchInput}
-            // 2. Bind value to store and update on every keystroke
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
