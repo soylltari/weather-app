@@ -56,6 +56,13 @@ export default function CityCard() {
   const cities = useWeatherStore.use.cities();
   const updateCity = useWeatherStore.use.updateCity();
 
+  const searchQuery = useWeatherStore.use.searchQuery();
+
+  // 2. Create a filtered list based on the name
+  const filteredCities = cities.filter((city) =>
+    city.name.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
+
   const handleRefresh = async (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     e.stopPropagation();
@@ -64,7 +71,7 @@ export default function CityCard() {
 
   return (
     <Link href="/" className={styles.cardWrapper}>
-      {cities.map((city) => {
+      {filteredCities.map((city) => {
         const weatherData = city.data?.current?.weather?.[0];
         const currentData = city.data?.current;
         const timezone = city.data?.timezone;
@@ -121,6 +128,18 @@ export default function CityCard() {
           </div>
         );
       })}
+      {filteredCities.length === 0 && searchQuery && (
+        <div
+          style={{
+            gridColumn: "1 / -1",
+            textAlign: "center",
+            padding: "7rem",
+            color: "#fff",
+          }}
+        >
+          No cities found matching "{searchQuery}"
+        </div>
+      )}
     </Link>
   );
 }

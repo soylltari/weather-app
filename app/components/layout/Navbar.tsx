@@ -2,8 +2,13 @@
 import Link from "next/link";
 import styles from "@/app/components/ui/Navbar.module.scss";
 import Image from "next/image";
+import { useWeatherStore } from "@/app/store/weatherStore";
 
-export const Navbar = () => {
+export default function Navbar() {
+  // 1. Get the action and the current query value
+  const setSearchQuery = useWeatherStore.use.setSearchQuery();
+  const searchQuery = useWeatherStore.use.searchQuery();
+
   const date = new Date();
   const dayMonth = date.toLocaleDateString("en-GB", {
     day: "numeric",
@@ -11,6 +16,7 @@ export const Navbar = () => {
   });
   const weekday = date.toLocaleDateString("en-GB", { weekday: "long" });
   const finalDate = `${dayMonth}, ${weekday}`;
+
   return (
     <header className={styles.navbar}>
       <div className={styles.logo}>
@@ -35,11 +41,14 @@ export const Navbar = () => {
           />
           <input
             type="text"
-            placeholder="Search city"
+            placeholder="Search city..."
             className={styles.searchInput}
+            // 2. Bind value to store and update on every keystroke
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
       </div>
     </header>
   );
-};
+}
