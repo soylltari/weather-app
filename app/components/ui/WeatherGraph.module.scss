@@ -1,0 +1,39 @@
+@use "./config" as *;
+
+.graphContainer {
+  @include flex(column);
+  gap: $space-md;
+  background-color: $card-bg;
+  border-radius: $card-radius;
+  padding: $space-lg;
+  padding-bottom: $space-xs;
+  box-shadow: $shadow;
+  height: 300px;
+  width: 100%;
+  @media (min-width: 768px) {
+    grid-column: span 2;
+  }
+  @media (min-width: 1100px) {
+    grid-column: span 3;
+  }
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $text-clr;
+  margin-left: $space-xs;
+}
+
+.tooltip {
+  background-color: rgba(30, 30, 35, 0.9);
+  border: 1px solid $border-clr;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: $shadow;
+
+  p {
+    margin: $space-xs 0;
+    font-size: 0.9rem;
+  }
+}
