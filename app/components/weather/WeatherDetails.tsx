@@ -8,6 +8,8 @@ import styles from "@/app/components/ui/WeatherDetails.module.scss";
 import DetailItem from "./DetailItem";
 import { useRouter } from "next/navigation";
 import { useWeatherStore } from "@/app/store/weatherStore";
+import WeatherGraph from "./WeatherGraph";
+import ForecastList from "./ForecastList";
 
 interface WeatherDetailsProps {
   lat: number;
@@ -61,6 +63,7 @@ export default function WeatherDetails({
         </button>
       </div>
 
+      <h2 className={styles.sectionTitle}>Overview</h2>
       <div className={styles.bentoGrid}>
         <div className={`${styles.mainCard} ${bgClass}`}>
           <div className={styles.cardHeader}>
@@ -113,6 +116,12 @@ export default function WeatherDetails({
         />
         <DetailItem icon="/sun.svg" label="UVI" value={`${current.uvi}`} />
       </div>
+
+      <h2 className={styles.sectionTitle}>Temperature</h2>
+      <WeatherGraph data={data.hourly} timezone={data.timezone} />
+
+      <h2 className={styles.sectionTitle}>Forecast for the next 8 days</h2>
+      <ForecastList data={data.daily} timezone={data.timezone} />
     </div>
   );
 }

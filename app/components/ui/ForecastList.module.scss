@@ -1,0 +1,47 @@
+@use "./config" as *;
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $text-muted;
+  margin-left: $space-xs;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-md;
+}
+
+.card {
+  @include flex(column, space-between);
+  background-color: $card-bg;
+  border-radius: $card-radius;
+  padding: $space-md;
+  transition: transform 0.2s;
+  box-shadow: $shadow;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.date {
+  font-size: 0.9rem;
+  color: $text-muted;
+}
+
+.tempRow {
+  @include flex(row, space-between, center);
+  margin-top: auto;
+}
+
+.temp {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-clr;
+}
+
+.icon {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
