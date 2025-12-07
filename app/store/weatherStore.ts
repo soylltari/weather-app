@@ -15,6 +15,9 @@ interface WeatherState {
   removeCity: (id: string) => void;
   updateCity: (id: string) => Promise<void>;
   refreshAllCities: () => Promise<void>;
+  clearError: () => void;
+  searchQuery: string; // NEW: Holds the filter text
+  setSearchQuery: (query: string) => void;
 }
 
 const useWeatherStoreBase = create<WeatherState>()(
@@ -23,15 +26,20 @@ const useWeatherStoreBase = create<WeatherState>()(
       cities: [],
       isLoading: false,
       error: null,
+      searchQuery: "",
       addCity: async (cityName: string) => {
         set({ isLoading: true, error: null });
         try {
-          const data = await fetchWeatherByCityName(cityName);
-          if (!data) {
+          const result = await fetchWeatherByCityName(cityName);
+
+          if (!result) {
             set({ isLoading: false, error: "City not found" });
             return;
           }
 
+          const { data, name, country } = result;
+
+          // 2. Use the ACTUAL coordinates for the ID
           const newId = `${data.lat.toFixed(4)}-${data.lon.toFixed(4)}`;
 
           const currentCities = get().cities;
@@ -42,7 +50,7 @@ const useWeatherStoreBase = create<WeatherState>()(
 
           const newCity: CityWeatherStore = {
             id: newId,
-            name: cityName,
+            name: name,
             lat: data.lat,
             lon: data.lon,
             data: data,
@@ -108,6 +116,8 @@ const useWeatherStoreBase = create<WeatherState>()(
 
         set({ cities: updatedCities, isLoading: false });
       },
+      clearError: () => set({ error: null }),
+      setSearchQuery: (query: string) => set({ searchQuery: query }),
     }),
     {
       name: "weather-dashboard-storage",

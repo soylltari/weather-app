@@ -13,7 +13,7 @@ function buildUrl(baseUrl: string, params: Record<string, string | number>) {
 
 async function getCoordinates(
   cityName: string,
-): Promise<{ lat: number; lon: number } | null> {
+): Promise<{ lat: number; lon: number; name: string; country: string } | null> {
   if (!API_KEY) {
     console.error("API key is missing! Check your .env.local file.");
     return null;
@@ -34,11 +34,12 @@ async function getCoordinates(
     const location = data[0];
 
     if (location) {
-      console.log(`Geocoding successful for ${cityName}:`, {
+      return {
         lat: location.lat,
         lon: location.lon,
-      });
-      return { lat: location.lat, lon: location.lon };
+        name: location.name, // Return the actual name found
+        country: location.country, // Return the country code
+      };
     }
 
     return null;
@@ -77,9 +78,11 @@ export async function fetchWeatherByCoordinates(
   }
 }
 
-export async function fetchWeatherByCityName(
-  cityName: string,
-): Promise<OpenWeatherResponse | null> {
+export async function fetchWeatherByCityName(cityName: string): Promise<{
+  data: OpenWeatherResponse;
+  name: string;
+  country: string;
+} | null> {
   const coords = await getCoordinates(cityName);
 
   if (!coords) {
@@ -87,7 +90,15 @@ export async function fetchWeatherByCityName(
   }
 
   const weatherData = await fetchWeatherByCoordinates(coords.lat, coords.lon);
-  return weatherData;
+
+  if (!weatherData) return null;
+
+  // Return an object containing the weather data AND the official location info
+  return {
+    data: weatherData,
+    name: coords.name,
+    country: coords.country,
+  };
 }
 
 export function capitalize<T extends string>(s: T) {

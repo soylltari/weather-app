@@ -1,0 +1,58 @@
+@use "./config" as *;
+
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 100;
+  @include flex($align: flex-start);
+  gap: $space-md;
+  width: 360px;
+  padding: $space-md;
+  background-color: $card-bg;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  @include flex(column);
+  flex-grow: 1;
+  gap: $space-xs;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $text-clr;
+}
+
+.message {
+  font-size: 0.85rem;
+  color: $text-muted;
+  line-height: 1.4;
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: $text-muted;
+  cursor: pointer;
+  padding: $space-xs;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $text-clr;
+  }
+}
