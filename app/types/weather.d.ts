@@ -7,13 +7,14 @@ export interface Weather {
 
 export interface CurrentWeather {
   dt: number;
-  sunrise: number;
-  sunset: number;
   temp: number;
   feels_like: number;
   pressure: number;
   humidity: number;
   wind_speed: number;
+  wind_deg: number;
+  uvi: number;
+  visibility: number;
   weather: Weather[];
 }
 

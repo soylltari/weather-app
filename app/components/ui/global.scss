@@ -14,3 +14,28 @@ main {
 a {
   text-decoration: none;
 }
+
+.clearDay {
+  background: linear-gradient(135deg, $card-bg 0%, #1e3c70 100%);
+}
+.clearNight {
+  background: linear-gradient(135deg, $card-bg 0%, #1b1c22 100%);
+}
+.clouds {
+  background: linear-gradient(135deg, $card-bg 0%, #292f4e 100%);
+}
+.rain {
+  background: linear-gradient(135deg, $card-bg 0%, #1b1b48 100%);
+}
+.thunderstorm {
+  background: linear-gradient(135deg, $card-bg 0%, #3b2316 100%);
+}
+.snow {
+  background: linear-gradient(135deg, $card-bg 0%, #393d4c 100%);
+}
+.mist {
+  background: linear-gradient(135deg, $card-bg 0%, #2c2c2c 100%);
+}
+.default {
+  background: linear-gradient(135deg, $card-bg 0%, $background 100%);
+}

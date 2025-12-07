@@ -1,8 +1,8 @@
 "use client";
 
-import AddCity from "./components/weather/AddCity";
+import AddCity from "./components/AddCity";
 import { useWeatherStore } from "./store/weatherStore";
-import CityCard from "./components/weather/CityCard/CityCard";
+import CityCard from "./components/weather/CityCard";
 import ErrorToast from "./components/layout/ErrorToast";
 
 export default function Home() {

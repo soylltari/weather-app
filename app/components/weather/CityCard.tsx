@@ -1,56 +1,8 @@
 import { useWeatherStore } from "@/app/store/weatherStore";
 import Image from "next/image";
-import { getIconUrl, getCityTime } from "@/app/utils/utils";
+import { getIconUrl, getCityTime, getWeatherGradient } from "@/app/utils/utils";
 import styles from "@/app/components/ui/CityCard.module.scss";
 import Link from "next/link";
-
-function getWeatherGradient(
-  weatherMain: string,
-  description: string,
-  iconCode: string,
-) {
-  const isNight = iconCode.includes("n");
-  const mainCondition = weatherMain.toLowerCase();
-  const desc = description.toLowerCase();
-
-  if (mainCondition === "clear") {
-    return isNight ? styles.clearNight : styles.clearDay;
-  }
-
-  if (mainCondition === "clouds") {
-    if (desc.includes("few")) return styles.fewClouds;
-    if (desc.includes("scattered")) return styles.scatteredClouds;
-    if (desc.includes("broken")) return styles.brokenClouds;
-    return styles.clouds;
-  }
-
-  if (mainCondition === "rain" || mainCondition === "drizzle") {
-    if (desc.includes("shower")) return styles.showerRain;
-    return styles.rain;
-  }
-
-  if (mainCondition === "thunderstorm") return styles.thunderstorm;
-
-  if (mainCondition === "snow") return styles.snow;
-
-  if (
-    [
-      "mist",
-      "smoke",
-      "haze",
-      "dust",
-      "fog",
-      "sand",
-      "ash",
-      "squall",
-      "tornado",
-    ].includes(mainCondition)
-  ) {
-    return styles.mist;
-  }
-
-  return styles.default;
-}
 
 export default function CityCard() {
   const cities = useWeatherStore.use.cities();
@@ -58,7 +10,6 @@ export default function CityCard() {
 
   const searchQuery = useWeatherStore.use.searchQuery();
 
-  // 2. Create a filtered list based on the name
   const filteredCities = cities.filter((city) =>
     city.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
@@ -70,7 +21,7 @@ export default function CityCard() {
   };
 
   return (
-    <Link href="/" className={styles.cardWrapper}>
+    <div className={styles.cardWrapper}>
       {filteredCities.map((city) => {
         const weatherData = city.data?.current?.weather?.[0];
         const currentData = city.data?.current;
@@ -88,7 +39,11 @@ export default function CityCard() {
         );
 
         return (
-          <div key={city.id} className={`${styles.card} ${bgClass}`}>
+          <Link
+            key={city.id}
+            href={`/city/${city.name}`}
+            className={`${styles.card} ${bgClass}`}
+          >
             <div className={styles.header}>
               <div className={styles.timeContainer}>
                 <span className={styles.dayName}>{time.dayName}</span>
@@ -125,7 +80,7 @@ export default function CityCard() {
                 />
               </button>
             </div>
-          </div>
+          </Link>
         );
       })}
       {filteredCities.length === 0 && searchQuery && (
@@ -137,9 +92,9 @@ export default function CityCard() {
             color: "#fff",
           }}
         >
-          No cities found matching "{searchQuery}"
+          No cities found matching &quot;{searchQuery}&quot;
         </div>
       )}
-    </Link>
+    </div>
   );
 }

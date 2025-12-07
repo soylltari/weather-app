@@ -145,3 +145,25 @@ export const getCityTime = (
 export function getIconUrl(iconCode: string): string {
   return `${ICON_BASE_URL}${iconCode}@2x.png`;
 }
+
+export function getWeatherGradient(
+  weatherMain: string,
+  description: string,
+  iconCode: string,
+) {
+  const isNight = iconCode.includes("n");
+  const mainCondition = weatherMain.toLowerCase();
+  const desc = description.toLowerCase();
+
+  if (mainCondition === "clear") return isNight ? "clearNight" : "clearDay";
+
+  if (desc.includes("clouds")) return "clouds";
+
+  if (desc.includes("rain") || desc.includes("drizzle")) return "rain";
+
+  if (mainCondition === "thunderstorm") return "thunderstorm";
+  if (mainCondition === "snow") return "snow";
+  if (["mist", "smoke", "haze", "fog"].includes(mainCondition)) return "mist";
+
+  return "default";
+}
