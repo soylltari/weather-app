@@ -9,6 +9,10 @@ body {
 
 main {
   padding: $space-lg $space-2xl;
+
+  @media (max-width: $tablet) {
+    padding: $space-md $space-lg;
+  }
 }
 
 a {

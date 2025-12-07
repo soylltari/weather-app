@@ -11,6 +11,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: $space-md;
+  @media (max-width: $tablet) {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
 }
 
 .card {

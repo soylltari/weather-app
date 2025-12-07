@@ -9,6 +9,17 @@
   background-color: $background;
   width: 100%;
   border-bottom: 1px solid $text-muted;
+  height: 80px;
+}
+
+.logo {
+  transition: opacity 0.2s;
+}
+
+.hiddenOnMobile {
+  @media (max-width: $tablet) {
+    display: none;
+  }
 }
 
 .logoLink {
@@ -26,6 +37,16 @@
   font-weight: 700;
   font-size: 1.125rem;
   white-space: nowrap;
+  @media (max-width: $tablet) {
+    display: none;
+  }
+}
+
+.rightContainer {
+  @include flex(row, center, center);
+  gap: $space-lg;
+  flex-grow: 1;
+  justify-content: flex-end;
 }
 
 .dateDisplay {
@@ -33,12 +54,46 @@
   font-family: $primary-font;
   font-size: 1rem;
   font-weight: 500;
+  @media (max-width: $tablet) {
+    display: none;
+  }
+}
+
+.mobileSearchToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none; // Hidden on desktop
+  padding: 8px;
+
+  @media (max-width: $tablet) {
+    display: block; // Visible on mobile
+  }
+}
+
+// --- Search Input Area ---
+.searchContainer {
+  // Desktop: Normal block
+  @media (max-width: $tablet) {
+    // Mobile Default: Hidden
+    display: none;
+    width: 100%;
+
+    // Mobile Active: Flex
+    &.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+  }
 }
 
 .inputWrapper {
   position: relative;
   @include flex($align: center);
   width: 300px;
+  @media (max-width: $tablet) {
+    width: 100%; // Full width on mobile when active
+  }
 }
 
 .searchIcon {
@@ -68,5 +123,31 @@
 
   &:focus {
     border-color: $primary;
+  }
+}
+
+.closeSearch {
+  position: absolute;
+  right: $space-sm;
+  background: none;
+  border: none;
+  color: $text-muted;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 8px;
+
+  &:hover {
+    color: $text-clr;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
