@@ -26,6 +26,11 @@ A modern, responsive weather dashboard built with Next.js , TypeScript, and SCSS
 - Charts: [Recharts](https://recharts.org/)
 - API: [OpenWeatherMap API](https://openweathermap.org/api)
 
+## Design
+
+All UI/UX design was created by me from scratch using [Figma](https://figma.com).  
+The project demonstrates both coding and design skills.
+
 ## Getting Started
 
 ### Prerequisites
